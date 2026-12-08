@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>CourtCoach</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main id="app">
+
+  <!-- ============ PAGE: EVALUATOR (first page, first tab) ============ -->
+  <section class="page" id="page-evaluator">
+    <div class="team-switch">
+      <button type="button" data-go-team="home">Court</button>
+      <button type="button" class="on" data-go-team="evaluator">Roster & Evaluator</button>
+    </div>
+    <header class="page-head">
+      <div class="kicker">ROSTER & EVALUATOR</div>
+      <h1>Your team</h1>
+      <p class="lede">Add your players below. Run the 4-station evaluator anytime if you want help placing spots.</p>
+    </header>
+
+    <!-- Roster lives on this page (Team merged into Evaluator): full management, then the evaluation directly under it. -->
+    <div class="eval-step">
+      <div class="eval-step-head"><h2>Your team</h2></div>
+      <div class="sample-box" id="sampleBox">
+        <p>Start by adding your kids: name and jersey number.</p>
+        <button class="big-cta" id="setupTeam" type="button">Add my team</button>
+      </div>
+      <div class="team-chips">
+        <button class="chip-btn" id="parentViewBtn" type="button">Parent or guardian view</button>
+        <button class="chip-btn" id="rulesBtn" type="button">Team settings · Share · Backup</button>
+      </div>
+
+      <div id="rosterList" class="gp-list"></div>
+
+      <form class="add-form" id="addForm">
+        <input id="addName" type="text" placeholder="Player name" autocomplete="off">
+        <input id="addNumber" type="number" placeholder="#" min="0" max="99">
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+
+
+    </div>
+
+    <div class="eval-step">
+      <div class="eval-step-head"><span class="step-n">1</span><h2>Height — tallest to shortest</h2></div>
+      <p class="step-sub">Tap the kids in order, tallest first.</p>
+      <div id="heightChips" class="chip-row"></div>
+      <div id="heightOrder" class="order-line"></div>
+      <button class="ghost-btn" id="heightReset" type="button">Start over</button>
+    </div>
+
+    <div class="eval-step">
+      <div class="eval-step-head"><span class="step-n">2</span><h2>What you saw, kid by kid</h2></div>
+      <p class="step-sub">One sentence per station. Skip a station if you didn't see them there.</p>
+      <div id="evalKids"></div>
+    </div>
+
+    <button class="big-cta" id="placeEveryone" type="button">Place everyone</button>
+    <div id="evalResults"></div>
+    <div class="page-bottom-pad"></div>
+  </section>
+
+  <!-- ============ PAGE: HOME ============ -->
+  <section class="page" id="page-home">
+    <div class="team-switch">
+      <button type="button" class="on" data-go-team="home">Court</button>
+      <button type="button" data-go-team="evaluator">Roster & Evaluator</button>
+    </div>
+    <div class="court-wrap">
+      <div class="court" id="court">
+        <svg class="court-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <rect class="cl-paint" x="38" y="0" width="24" height="26"/>
+          <rect x="1.5" y="1.5" width="97" height="97" fill="none"/>
+          <circle cx="50" cy="8" r="3.2"/>
+          <rect x="38" y="0" width="24" height="26"/>
+          <path d="M 38 26 A 12 12 0 0 0 62 26"/>
+          <path d="M 12 0 L 12 14 A 40 34 0 0 0 88 14 L 88 0"/>
+        </svg>
+        <div class="court-spots" id="courtSpots"></div>
+        <div class="court-tokens" id="courtTokens"></div>
+      </div>
+      <p class="court-hint">Drag a kid to move them. Tap a kid for their card.</p>
+    </div>
+    <h2 class="gp-title">Players</h2>
+    <div class="gp-list" id="courtPlayers"></div>
+    <div class="page-bottom-pad"></div>
+  </section>
+
+  <!-- ============ PAGE: PRACTICE ============ -->
+  <section class="page pc" id="page-practice">
+    <header class="pc-head">
+      <h1 class="pc-date" id="missionName">Today</h1>
+      <div class="pc-meta" id="planMeta"></div>
+      <p class="pc-code">Team code <b id="dayThought"></b> · Focus: <b id="dayEmphasis"></b></p>
+      <span id="dayThoughtMeans" class="hidden"></span><span id="prNow" class="hidden"></span>
+    </header>
+
+    <button class="pc-start" id="startPractice" type="button">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Start practice
+    </button>
+    <button class="pc-pod" id="driveLessonBtn" type="button" style="margin-top:8px">▶ Drive podcast · 2 min</button>
+
+    <div class="pc-seg" id="planLen"></div>
+    <div class="pc-seg" id="planFocus"></div>
+
+    <div id="dockZone"></div>
+
+    <h2 class="pc-h">Today's plan</h2>
+    <div class="pc-cols" aria-hidden="true"><span>Time</span><span>Drill · what to shout</span><span>Min</span></div>
+    <div id="planList" class="pc-table"></div>
+
+    <div class="callouts-strip" id="calloutsStrip">
+      <span class="callouts-label">Call-outs</span>
+      <div class="callouts-words" id="calloutWords"></div>
+      <div class="callout-meaning hidden" id="calloutMeaning"></div>
+    </div>
+
+
+    <div class="page-bottom-pad"></div>
+  </section>
+
+  <!-- ============ PAGE: ASK COACH ============ -->
+  <section class="page" id="page-coach">
+    <div class="chat-log" id="chatLog"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" placeholder="Ask Coach" autocomplete="off" enterkeyhint="send">
+      <button type="submit" class="cg-send" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+    <div class="ai-status hidden" id="aiStatus">
+      <span class="ai-dot"></span><span data-engine>Checking AI…</span>
+      <button type="button" class="ai-private" data-private>Private: off</button>
+    </div>
+  </section>
+</main>
+
+<!-- Navigation shell (js/shell.js): radial hub (Home), arc app drawer, dock
+     (Evaluator · Home · Practice · Ask Coach) and the ring-split screen frame.
+     The pages above are moved into its frame; their markup and logic are unchanged. -->
+<div id="shell"></div>
+
+<!-- ============ FULL-SCREEN TIMER ============ -->
+<div id="timerScreen" class="overlay black hidden">
+  <div class="timer-top">
+    <span id="timerDrillKicker" class="kicker light"></span>
+    <span id="timerStatus" class="status-pill on"></span>
+    <button class="round-btn" id="timerClose" type="button" aria-label="Hide the timer — practice keeps running">✕</button>
+  </div>
+  <h2 class="timer-drill" id="timerDrillName"></h2>
+  <div class="timer-cue" id="timerCue"></div>
+  <div class="timer-clock" id="timerClock">00:00</div>
+  <div class="court-bar" aria-hidden="true"><i id="courtBarFill"></i></div>
+  <!-- Half-circle dial: driven by #timerClock (js/fx.js) -->
+  <div class="dial timer-dial" id="timerDial" aria-hidden="true">
+    <div class="dial-ring" id="dialRing"></div>
+    <div class="dial-track"></div>
+    <div class="dial-progress" id="dialProgress"><i></i></div>
+    <div class="dial-min" id="dialMin">00</div>
+    <div class="dial-pill"><span id="dialSec">00</span></div>
+    <div class="dial-side"><span class="dial-side-k">Remaining</span><span id="dialTotal"></span></div>
+  </div>
+  <div class="route" id="timerRoute" aria-hidden="true"></div>
+  <div class="timer-controls">
+    <button id="timerPause" type="button">Pause</button>
+    <button id="timerBack" type="button">← Back</button>
+    <button id="timerNextBtn" type="button">Next →</button>
+  </div>
+  <label class="timer-pick"><span>Jump to a phase</span>
+    <select id="timerPick" aria-label="Jump to a phase"></select>
+  </label>
+  <label class="timer-pick" id="timerSwapWrap"><span>Change this drill</span>
+    <select id="timerSwap" aria-label="Change this drill"></select>
+  </label>
+  <div class="timer-next" id="timerNext"></div>
+  <div class="timer-toggles">
+    <button id="voiceToggle" type="button" aria-pressed="true">Voice on</button>
+    <button id="courtToggle" type="button" aria-pressed="false">Court mode</button>
+  </div>
+  <p class="timer-awake" id="timerAwake"></p>
+  <button class="timer-end" id="timerEnd" type="button">End practice</button>
+  <button class="guide-btn" id="guideOpen" type="button">Coach guide</button>
+</div>
+
+<!-- Coach guide: a clean takeover, never a sheet over the timer digits. -->
+<div id="guideScreen" class="overlay black hidden">
+  <div class="timer-top">
+    <button class="round-btn" id="guideBack" type="button" aria-label="Back to timer">←</button>
+    <span class="guide-clock" id="guideClock"></span>
+  </div>
+  <div class="kicker light">COACH GUIDE</div>
+  <h2 class="timer-drill" id="guideName"></h2>
+  <div class="guide-body" id="guideBody"></div>
+</div>
+
+
+<!-- Player card -->
+<div id="cardModal" class="sheet hidden">
+  <div class="sheet-card" id="cardBody"></div>
+</div>
+
+<!-- Parent or guardian view / Rules -->
+<div id="infoModal" class="sheet hidden">
+  <div class="sheet-card" id="infoBody"></div>
+</div>
+
+<!-- ============ THE BRIEF ============ -->
+<div id="briefPanel" class="overlay cream hidden">
+  <div class="brief-head">
+    <div>
+      <h2 class="brief-title">Drive podcast</h2>
+      <p class="brief-sub">Last practice, today's practice, who to watch — about 2 minutes</p>
+    </div>
+    <button class="round-btn dark" id="briefClose" type="button">✕</button>
+  </div>
+  <div class="pod-player">
+    <button class="pod-play" id="audioSpeak" type="button">▶ Listen</button>
+    <button class="ghost-btn" id="audioStop" type="button">Stop</button>
+  </div>
+  <p class="audio-status hidden" id="audioStatus"></p>
+  <p class="audio-error hidden" id="audioError"></p>
+  <p class="via-tag" id="podVia"></p>
+  <pre class="report-text pod-text" id="audioText"></pre>
+  <div class="hidden" id="audioBtns"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/evaluator.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/wood.js"></script>
+<script src="js/diagram.js"></script>
+<script src="js/app.js"></script>
+<script src="js/practice.js"></script>
+<!-- Interface layer: React + Framer Motion + htm, saved in /vendor (no build step, works offline). -->
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="vendor/framer-motion.js"></script>
+<script src="vendor/htm.umd.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>
