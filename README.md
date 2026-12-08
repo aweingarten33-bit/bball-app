@@ -12,7 +12,7 @@ Double-click `index.html` (or open it in any browser).
 Option 2 — serve it locally (recommended, closest to the hosted app):
 
 ```
-cd courtcoach-code
+cd bball-app
 python3 -m http.server 8000
 ```
 
